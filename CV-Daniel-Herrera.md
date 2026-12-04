@@ -72,8 +72,8 @@ Software engineer and independent consultant with over a decade of experience ac
 - Built a CUDA/cuBLAS training backend, incremental decoding, and resumable training pipelines with dataset and tokenizer identity checks; deployed prebuilt Nix closures to rented GPUs to avoid compiling on paid time.
 - Investigated attention-gate behavior to guide architecture changes and corrected unstable recurrent-attention gradients, validating the fixes across Haskell, Futhark, and cuBLAS implementations.
 
-**El cubo de Edgar — Optimal Rubik's Cube Solver**  
-*2026* · [Site](https://elcubodeedgar.hhefesto.dev) · [Code](https://github.com/hhefesto/elcubodeedgar)
+**El cubo de Leo — Optimal Rubik's Cube Solver**  
+*2026* · [Site](https://elcubodeleo.hhefesto.dev) · [Code](https://github.com/hhefesto/elcubodeleo)
 
 - An optimal solver in Bend (Korf's IDA*), its group theory as proven laws; it runs in the browser, one worker per core.
 
