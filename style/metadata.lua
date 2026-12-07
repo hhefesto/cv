@@ -4,7 +4,10 @@ function Pandoc(doc)
     if block.t == "Header" and block.level == 1 then
       local name = pandoc.utils.stringify(block.content)
       doc.meta.author = pandoc.MetaString(name)
-      doc.meta.pagetitle = pandoc.MetaString(name .. " — CV")
+      -- a document that names its own title keeps it (a cover letter)
+      if not doc.meta.pagetitle then
+        doc.meta.pagetitle = pandoc.MetaString(name .. " — CV")
+      end
       local escaped = name:gsub("\\", "\\\\"):gsub('"', '\\"')
       doc.meta["footer-name"] = pandoc.MetaInlines({
         pandoc.RawInline("html", '"' .. escaped .. '"')

@@ -31,3 +31,17 @@ files are not promised to be byte-identical across rebuilds.
 
 Presentation lives in `style/style.html` and `style/template.html`. The
 Markdown remains the only place to edit CV content.
+
+## Applications
+
+`applications/NAME/` holds what was written for one posting: a CV ordered
+for it (`CV-Daniel-Herrera.md`, with what that posting makes worth adding) and a cover letter, each
+rendered the same way. A letter's text sits in a fenced div (`::: letter`)
+and names its own title (`pagetitle` in its front matter).
+
+```sh
+nix build .#nvidia        # applications/nvidia-JR2029346: result/*.{html,pdf}
+```
+
+`nix flake check` also verifies each application: the CV's two pages, the
+letter's one, and their key text.

@@ -1,3 +1,6 @@
 /dist/
+/applications/*/dist/
+# an application's form answers: filled in by hand, with what is private
+/applications/*/WORKDAY.md
 /result
 /result-*

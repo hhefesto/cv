@@ -65,8 +65,43 @@
           cv = pkgs.runCommand "daniel-herrera-cv" { } ''
             ${beautify}/bin/cv-beautify ${./.}/CV-Daniel-Herrera.md "$out"
           '';
+          # An application: the CV and the cover letter written for one
+          # posting (applications/NAME/*.md), each rendered as the CV is,
+          # the two at once.
+          application = name: docs:
+            pkgs.runCommand "daniel-herrera-${name}" { } ''
+              for d in ${toString docs}; do
+                ${beautify}/bin/cv-beautify ${./applications}/${name}/$d.md "$out" &
+              done
+              wait
+              for d in ${toString docs}; do test -s "$out/$d.pdf"; done
+            '';
+          nvidia = application "nvidia-JR2029346" [
+            "CV-Daniel-Herrera-NVIDIA-JR2029346"
+            "Cover-Letter-Daniel-Herrera-NVIDIA-JR2029346"
+          ];
         in {
-          inherit beautify cv;
+          inherit beautify cv nvidia;
+          # the application for NVIDIA's JR2029346: a CV of two pages and a
+          # letter of one, with the posting's number and the lab's address
+          nvidia-check = pkgs.runCommand "cv-nvidia-check" {
+            nativeBuildInputs = [ pkgs.poppler-utils ];
+          } ''
+            pages() { pdfinfo "$1" | awk '/^Pages:/ { print $2 }'; }
+            text() { pdftotext "$1" - | tr -s '[:space:]' ' '; }
+            cv=${nvidia}/CV-Daniel-Herrera-NVIDIA-JR2029346.pdf
+            letter=${nvidia}/Cover-Letter-Daniel-Herrera-NVIDIA-JR2029346.pdf
+            test "$(pages "$cv")" = 2
+            test "$(pages "$letter")" = 1
+            text "$cv" > cv.txt
+            text "$letter" > letter.txt
+            grep -Fq 'Daniel Alberto Herrera-Rendon' cv.txt
+            grep -Fq 'cuda-release-lab' cv.txt
+            grep -Fq 'CTO — RDATA' cv.txt
+            grep -Fq 'JR2029346' letter.txt
+            grep -Fq 'Dear Kitmaker team' letter.txt
+            touch "$out"
+          '';
           check = pkgs.runCommand "cv-presentation-check" {
             nativeBuildInputs = [ pkgs.poppler-utils ];
           } ''
@@ -82,7 +117,7 @@
     in {
       packages = forAllSystems (system: {
         default = perSystem.${system}.cv;
-        inherit (perSystem.${system}) cv beautify;
+        inherit (perSystem.${system}) cv beautify nvidia;
       });
       apps = forAllSystems (system:
         let app = {
@@ -90,6 +125,9 @@
           program = "${perSystem.${system}.beautify}/bin/cv-beautify";
           meta.description = "Render the Markdown CV as styled HTML and PDF";
         }; in { default = app; beautify = app; });
-      checks = forAllSystems (system: { presentation = perSystem.${system}.check; });
+      checks = forAllSystems (system: {
+        presentation = perSystem.${system}.check;
+        nvidia = perSystem.${system}.nvidia-check;
+      });
     };
 }
