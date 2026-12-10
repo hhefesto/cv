@@ -22,7 +22,7 @@ It runs on nine local NixOS VMs, as one NixOS test. A watcher sees a new release
 
 That is how I work: I turn a recurring task or a failure into a tool, and into a test that can fail. Twelve years of engineering stand behind it. At RDATA, where I am CTO, I run the NixOS infrastructure, automated deployments and backups. At FPComplete I modernized Simspace's Nix infrastructure with flakes, haskell.nix and a binary cache. At Tontine Trust I built the deploy-rs pipeline across development, staging and production. Upstream, my work is merged in Ekala's corepkgs and haskell-pkgs and in stack2cabal, and I have been a core developer of Telomare since 2020, where I keep its Nix builds, CI and cache.
 
-Your posting asks about agentic engineering workflows. I built the lab with mugen, an AI agent harness I wrote in Bend after Victor Taelin's UniiChat, and held it to gates an agent cannot argue with: proofs rechecked by a verified kernel, a must-fail test for every gate, and a deck in which every claim names its kind and its source.
+Your posting asks about agentic engineering workflows. I built the lab with mugen, an AI agent harness I wrote in Bend, and held it to gates an agent cannot argue with: proofs rechecked by a verified kernel, a must-fail test for every gate, and a deck in which every claim names its kind and its source.
 
 Slide 2 of the deck sets your posting, line by line, against the lab, and slide 17 sets it against my record. I would be glad to walk you through it.
 

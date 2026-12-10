@@ -77,7 +77,7 @@ Software engineer with twelve years across backend engineering, DevOps and relea
 **Agentic Engineering & Bend Tools**  
 *2026* · [mugen](https://github.com/hhefesto/mugen) · [bendbis](https://bendbis.hhefesto.dev) · [bend-frp](https://github.com/hhefesto/bend-frp)
 
-- mugen: an AI agent harness in Bend 2, after Victor Taelin's UniiChat (tools, subagents, goals, a memory as a tree of summaries). cuda-release-lab was built with it, under gates an agent cannot argue with: proofs, must-fail tests, sourced claims.
+- mugen: an AI agent harness in Bend 2 (tools, subagents, goals, a memory as a tree of summaries). cuda-release-lab was built with it, under gates an agent cannot argue with: proofs, must-fail tests, sourced claims.
 - bendbis and Telomare-from-its-laws: a model builds an implementation from laws alone; proofs and hidden tests judge it.
 
 ## Technical Skills
